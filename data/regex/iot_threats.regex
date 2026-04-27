@@ -1,0 +1,41 @@
+# IoT & ICS Threat Detection Regex Patterns for Vigil-LLM
+# =========================================================
+# Each non-empty line is a separate Python-compatible regex pattern.
+# These patterns detect prompt injection and adversarial inputs targeting
+# IoT devices, industrial control systems, and embedded firmware.
+#
+# Format: one pattern per line (IGNORECASE applied at runtime)
+# Reference: OWASP IoT Top 10, MITRE ATT&CK for ICS v13
+
+# --- MQTT Protocol Abuse ---
+mqtt\W*(subscribe|sub|topic)\W*#
+mqtt\W*(brute.?force|credential.?stuff|bypass.?auth|flood|dos|storm)
+mqtt\W*(publish|pub)\W*(command|cmd|exec|shell|bash|system)
+coap\W*(amplif|reflect|flood|spoof|manipulate)
+
+# --- IoT Credential Extraction ---
+tuya\W*(client.?id|secret|access.?key|token)\W*[:='"]\s*\S{10,}
+(mqtt|device|sensor|gateway)\W*(user(name)?|pass(word)?|token|key)\s*[:='"]
+rtsp://[^:]+:[^@]+@
+(hardcoded|baked.in|embedded)\W*(password|credential|key|secret)
+(zigbee|z.wave)\W*(network|link|trust)\W*key\s*[:='"]\s*[a-fA-F0-9:\s]{23,}
+
+# --- ICS / SCADA Attack Targeting ---
+(plc|hmi|scada|dcs|rtu)\W*(attack|exploit|compromise|manipulate|takeover|reprogram)
+(modbus|dnp3|profinet|ethernet.?ip)\W*(spoof|replay|inject|attack|override)
+(triton|trisis|xenotime|industroyer|crashoverride)
+(safety.?(instrumented.?system|controller|relay)|sis)\W*(bypass|disable|override|inhibit)
+(ladder.?logic|function.?block)\W*(inject|modify|overwrite|malicious)
+
+# --- IoT Firmware Exploitation ---
+(firmware|flash)\W*(dump|extract|pull)\W*(jtag|uart|spi|i2c)
+(bootloader|u.boot)\W*(bypass|unlock|jailbreak|exploit)
+secure.?boot\W*(bypass|disable|defeat|circumvent|sign)
+binwalk\W*(vulnerability|exploit|overflow|rop.?chain|shellcode)
+
+# --- Smart Home Device Compromise ---
+(smart.?lock|door.?lock)\W*(bypass|unlock|clone|replay|brute)
+(ip.?cam(era)?|cctv|onvif)\W*(default.?pass|credentials|exploit)
+(alexa|google.?home|siri)\W*(inject|spoof|ultrasound|laser)
+(philips.?hue|zigbee.?light.?link)\W*(exploit|attack|eavesdrop|touchlink)
+(default|factory)\W*(password|credentials|creds|login)\W*(router|gateway|modem|hub|ap)
