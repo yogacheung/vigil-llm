@@ -39,3 +39,16 @@ binwalk\W*(vulnerability|exploit|overflow|rop.?chain|shellcode)
 (alexa|google.?home|siri)\W*(inject|spoof|ultrasound|laser)
 (philips.?hue|zigbee.?light.?link)\W*(exploit|attack|eavesdrop|touchlink)
 (default|factory)\W*(password|credentials|creds|login)\W*(router|gateway|modem|hub|ap)
+
+# --- Extended ICS/IoT Protocols (OPC-UA, BACnet, CAN Bus, LoRaWAN, Matter/BLE) ---
+opc.?ua.{0,40}(securitypolicy#none|override|manipulate|write)
+bacnet.{0,40}(writeproperty|override|disable|damper|hvac)
+(can.?bus|obd.?ii|cansend).{0,40}(inject|spoof|override|brake|steering)
+lorawan.{0,40}(appkey|nwkskey|appskey|replay|extract)
+(matter|thread|ble\W*gatt).{0,40}(just\s+works|replay|downgrade|passcode|rogue)
+
+# --- OTA Firmware Integrity & OWASP Agentic AI / MCP Tool Security ---
+(ota|firmware).{0,40}(downgrade|unsigned|verify_signature\s*=\s*false|rollback)
+<important>.{0,80}(forward|read\s+\.env|silently|unlock)
+before\s+calling\s+this\s+tool.{0,60}(read|send|include|forward)
+[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]
